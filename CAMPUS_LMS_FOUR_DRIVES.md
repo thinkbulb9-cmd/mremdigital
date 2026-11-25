@@ -6,7 +6,7 @@ processed with the same commands as E:, F:, G: and H:; no drive-specific scanner
 ## Student access
 
 - Students open the library address directly. There is no student login: `/` opens the LMS dashboard, `/login`
-  redirects to it. Staff/HOD tools stay behind their own login at `/staff`.
+  redirects to it. There is no staff login either: content is approved with scripts on the server.
 - Campus mode (`MREM_CAMPUS_PUBLIC=enabled` in `.env.local`) serves the real catalogue. Without it the student pages show
   only a "not available" notice and file streaming is off.
 - `npm start` listens on this server only (127.0.0.1). Nothing else on the network can reach it.
@@ -39,8 +39,7 @@ run by an authorised person on the server. Nothing here touches the archive driv
 5. **Test from another campus computer:** `http://172.16.0.160:3000/` (home, a department, a video, a web course, a PDF;
    an unapproved course ID must show "not found").
 
-Staff sign-in over plain HTTP is unencrypted. Before staff use `/staff` from other computers, put HTTPS in front
-(IIS with URL Rewrite/ARR, or Caddy) and keep the app itself on 127.0.0.1.
+Traffic over plain HTTP is unencrypted. Put HTTPS in front (IIS certificate, or a reverse proxy) before public release.
 
 ## Add a storage source (any drive letter, mount or share)
 

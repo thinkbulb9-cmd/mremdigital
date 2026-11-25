@@ -19,7 +19,6 @@ Full-width pages with a top navigation bar (no sidebar). Every page has its own 
 | `/web-courses`, `/web-courses/[department]`, `/web-courses/[department]/[courseId]` | NPTEL web courses by department; a web course opens on its start page |
 | `/web-courses/[department]/[courseId]/pages/[resourceId]` | One page of a web course |
 | `/study-materials` | PDFs and documents from course folders |
-| `/staff` | Staff/HOD tools (separate login) |
 
 Viewers: MP4 with seeking (HTTP range requests), PDF in the browser viewer, legacy HTML rebuilt as a static page (no scripts,
 frames, forms or event handlers; links and images resolved to library files) and served with `Content-Security-Policy: sandbox`,
@@ -65,7 +64,6 @@ Details, approvals, reports and rollback: [CAMPUS_LMS_FOUR_DRIVES.md](CAMPUS_LMS
 | `MREM_CAMPUS_PUBLIC=enabled` | Serve the catalogue (college server only) |
 | `MREM_CAMPUS_REQUIRE_APPROVAL=enabled` | Show only college-approved courses/folders. **Required before campus-network access** (`npm run start:campus` refuses without it). |
 | `MREM_CATALOG_CACHE_SECONDS` | Catalogue cache (default 300) |
-| `SESSION_SECRET` | Staff sessions (32+ random characters) |
 
 ## Build, test, run
 
@@ -91,8 +89,8 @@ see [CAMPUS_LMS_FOUR_DRIVES.md](CAMPUS_LMS_FOUR_DRIVES.md#opening-the-library-to
 
 ## Known limitations
 
-- Departments are NPTEL disciplines; MREM-specific departments (for example CSE AI & ML) need a staff-approved mapping.
+- Departments are NPTEL disciplines; MREM-specific departments (for example CSE AI & ML) need a college-approved mapping.
 - Courses that no local catalogue, PDF or nptel.ac.in names are shown by course ID.
 - Lecture titles exist only where evidence ties them to the exact file; many lectures show their original file names.
 - College publication approval must be switched on and courses approved before the library is opened to the campus network.
-- Plain HTTP: put an HTTPS reverse proxy in front before staff sign in from other computers.
+- Plain HTTP: put HTTPS in front (IIS certificate or a reverse proxy) before public release.

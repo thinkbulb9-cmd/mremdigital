@@ -39,4 +39,4 @@ if($profiles.NetworkCategory -contains 'Public'){Write-Host 'Warning: a network 
 Write-Host "Restart the app so it listens on the network:  cd $app ; npm run build ; npm run start:campus"
 Write-Host 'If Windows asks whether Node.js may communicate, choose Cancel: this rule is the only one needed.' -ForegroundColor Yellow
 foreach($ip in $ips){Write-Host "Then open from another campus computer:  http://${ip}:$Port/"}
-Write-Host 'Staff sign-in travels unencrypted over plain HTTP; put HTTPS (IIS or Caddy reverse proxy) in front before staff use it over the network.'
+Write-Host 'Traffic is unencrypted over plain HTTP; put HTTPS (IIS certificate or a reverse proxy) in front before public release.'

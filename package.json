@@ -12,8 +12,6 @@
     "storage:check": "node --env-file=.env.local scripts/storage-check.mjs",
     "typecheck": "tsc --noEmit",
     "test:stream": "node --experimental-strip-types --test scripts/test-range-stream.mjs",
-    "staff:setup": "node --env-file=.env.local scripts/staff-setup.mjs",
-    "mappings:apply": "node --env-file=.env.local scripts/apply-mappings.mjs",
     "campus:scan": "node --env-file=.env.local scripts/scan-full-drive.mjs",
     "campus:metadata": "node --env-file=.env.local scripts/import-course-catalog.mjs",
     "campus:export": "node --env-file=.env.local scripts/export-full-inventory.mjs",
